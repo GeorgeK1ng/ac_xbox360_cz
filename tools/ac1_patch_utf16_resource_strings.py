@@ -187,7 +187,11 @@ def main() -> None:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    # The build can be launched from a Windows console whose Python stdout
+    # still uses a legacy code page.  Escape non-ASCII characters only for
+    # console diagnostics; the persisted report above intentionally stays
+    # readable UTF-8.
+    print(json.dumps(report, ensure_ascii=True, indent=2))
 
 
 if __name__ == "__main__":

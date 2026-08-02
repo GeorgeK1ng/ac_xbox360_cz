@@ -183,7 +183,11 @@ def main() -> None:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    # Keep console output encodable even when Windows inherits a legacy code
+    # page (for example cp1252).  The report file above remains human-readable
+    # UTF-8, while JSON escapes make the diagnostic output safe on every
+    # console encoding.
+    print(json.dumps(report, ensure_ascii=True, indent=2))
 
 
 if __name__ == "__main__":

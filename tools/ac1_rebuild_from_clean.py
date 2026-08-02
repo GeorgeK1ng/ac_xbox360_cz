@@ -579,6 +579,9 @@ class Builder:
         report: Path,
         data_offset: int | None = None,
     ) -> None:
+        if self.args.resume and output.is_file():
+            self.log(f"PŘESKOČENO (hotovo): {output.name} ({report.stem})")
+            return
         command: list[object] = [
             sys.executable,
             TOOLS / "ac1_patch_resource_name.py",
@@ -616,6 +619,9 @@ class Builder:
         replacements: list[str],
         report: Path,
     ) -> None:
+        if self.args.resume and output.is_file():
+            self.log(f"PŘESKOČENO (hotovo): {output.name} ({report.stem})")
+            return
         command: list[object] = [
             sys.executable,
             TOOLS / "ac1_patch_utf16_resource_strings.py",
