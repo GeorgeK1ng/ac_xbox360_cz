@@ -77,7 +77,7 @@ Výstup obsahuje:
 
 Sestavení dabingu je časově i prostorově náročné. Doporučuje se alespoň 35 GiB
 volného místa. Při přerušení spusťte stejný příkaz znovu s `--resume`; hotové
-oblasti se přeskočí.
+oblasti i dokončené mezikroky `.forge` se přeskočí.
 
 Podrobný vývojářský a ruční postup je v
 [docs/BUILD_FROM_CLEAN.md](docs/BUILD_FROM_CLEAN.md).
